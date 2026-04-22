@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Todos</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Todo List</p>
+          <h1>My Tasks</h1>
+          <p id="userLine" class="muted"></p>
+        </div>
+        <button id="logoutButton" class="secondary-button" type="button">Logout</button>
+      </header>
+
+      <form id="taskForm" class="task-form">
+        <input id="taskInput" type="text" maxlength="200" placeholder="Add a new task" autocomplete="off" required />
+        <button class="primary-button" type="submit">Add</button>
+      </form>
+
+      <section class="task-board">
+        <div class="board-header">
+          <h2>Today</h2>
+          <span id="taskCount" class="count">0 tasks</span>
+        </div>
+        <ul id="taskList" class="task-list"></ul>
+        <p id="emptyState" class="empty-state">No tasks yet.</p>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Preparing Completed Tasks</title>
+  </head>
+  <body>
+    <script>
+      const user = {
+        name: 'Completed Demo',
+        email: `completed-demo-${Date.now()}@example.com`,
+        password: 'password123'
+      };
+
+      async function request(path, options) {
+        return fetch(path, {
+          headers: { 'Content-Type': 'application/json' },
+          ...options
+        }).then((response) => response.json());
+      }
+
+      async function prepare() {
+        await request('/api/register', {
+          method: 'POST',
+          body: JSON.stringify(user)
+        });
+        const first = await request('/api/tasks', {
+          method: 'POST',
+          body: JSON.stringify({ title: 'Create project documentation' })
+        });
+        await request('/api/tasks', {
+          method: 'POST',
+          body: JSON.stringify({ title: 'Take application screenshots' })
+        });
+        await request(`/api/tasks/${first.task._id}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ completed: true })
+        });
+        window.location.href = '/app';
+      }
+
+      prepare();
+    </script>
+  </body>
+</html>

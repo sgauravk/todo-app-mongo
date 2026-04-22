@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo Register Capture</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-shell">
+      <section class="auth-panel">
+        <div>
+          <p class="eyebrow">Todo List</p>
+          <h1>Sign in to manage your tasks</h1>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Authentication mode">
+          <button class="tab" type="button">Login</button>
+          <button class="tab active" type="button">Register</button>
+        </div>
+        <form class="stack">
+          <label class="field">
+            <span>Name</span>
+            <input type="text" value="Gaurav Saini" />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" value="gaurav@example.com" />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" value="password123" />
+          </label>
+          <p class="message" role="status"></p>
+          <button class="primary-button" type="button">Create account</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

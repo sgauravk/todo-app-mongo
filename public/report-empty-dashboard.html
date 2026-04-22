@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Preparing Empty Dashboard</title>
+  </head>
+  <body>
+    <script>
+      const user = {
+        name: 'Empty Demo',
+        email: `empty-demo-${Date.now()}@example.com`,
+        password: 'password123'
+      };
+
+      fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(user)
+      }).then(() => {
+        window.location.href = '/app';
+      });
+    </script>
+  </body>
+</html>
